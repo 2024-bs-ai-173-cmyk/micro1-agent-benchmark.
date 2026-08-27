@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-05",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:03.561936+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0501,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "from decimal import Decimal\n\ndef split_fees(total_amount: Decimal, proportions: list[Decimal], precision: int = 2) -> list[Decimal]:\n    # Naive float division causing penny leakage\n    total_prop = sum(proportions)\n    return [round(total_amount * (p / total_prop), precision) for p in proportions]\n\ndef balance_ledger(entries, fx_rates, base_currency=\"USD\", tolerance=Decimal(\"0.0001\")):\n    return True, Decimal(\"0\"), []",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmpa5c6_e64\nplugins: anyio-4.14.2\ncollecting ... collected 4 items\n\ntest_solution.py::test_split_fees_exact_penny_invariant FAILED           [ 25%]\ntest_solution.py::test_split_fees_tie_breaking PASSED                    [ 50%]\ntest_solution.py::test_balance_ledger_multi_currency PASSED              [ 75%]\ntest_solution.py::test_balance_ledger_missing_fx FAILED                  [100%]\n\n=================================== FAILURES ===================================\n____________________ test_split_fees_exact_penny_invariant _____________________\ntest_solution.py:9: in test_split_fees_exact_penny_invariant\n    assert sum(splits) == total\nE   AssertionError: assert Decimal('99.99') == Decimal('100.00')\nE    +  where Decimal('99.99') = sum([Decimal('33.33'), Decimal('33.33'), Decimal('33.33')])\n________________________ test_balance_ledger_missing_fx ________________________\ntest_solution.py:35: in test_balance_ledger_missing_fx\n    assert balanced is False\nE   assert True is False\n=========================== short test summary info ============================\nFAILED test_solution.py::test_split_fees_exact_penny_invariant - AssertionErr...\nFAILED test_solution.py::test_balance_ledger_missing_fx - assert True is False\n========================= 2 failed, 2 passed in 0.06s =========================="
+}

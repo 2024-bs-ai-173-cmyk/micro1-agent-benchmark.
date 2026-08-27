@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-02",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:44:59.138091+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0501,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "import time\nfrom collections import OrderedDict\n\nclass TTLLRUCache:\n    def __init__(self, capacity: int, default_ttl_sec: float = 60.0, clock = None):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n    def get(self, key, default=None):\n        return self.cache.get(key, default)\n    def put(self, key, value, ttl_sec=None):\n        self.cache[key] = value\n    def delete(self, key):\n        return self.cache.pop(key, None) is not None\n    def cleanup_expired(self):\n        return 0\n    def size(self):\n        return len(self.cache)\n    def keys(self):\n        return list(self.cache.keys())",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmprsvx4wt6\nplugins: anyio-4.14.2\ncollecting ... collected 4 items\n\ntest_solution.py::test_lru_eviction FAILED                               [ 25%]\ntest_solution.py::test_ttl_expiration_and_cleanup FAILED                 [ 50%]\ntest_solution.py::test_expired_eviction_preference FAILED                [ 75%]\ntest_solution.py::test_invalid_parameters FAILED                         [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_lru_eviction _______________________________\ntest_solution.py:19: in test_lru_eviction\n    assert cache.get(\"b\") is None\nE   AssertionError: assert 2 is None\nE    +  where 2 = get('b')\nE    +    where get = <solution.TTLLRUCache object at 0x72ffc5d27ca0>.get\n_______________________ test_ttl_expiration_and_cleanup ________________________\ntest_solution.py:29: in test_ttl_expiration_and_cleanup\n    assert cache.get(\"k1\") is None\nE   AssertionError: assert 'v1' is None\nE    +  where 'v1' = get('k1')\nE    +    where get = <solution.TTLLRUCache object at 0x72ffc5ce4d30>.get\n_______________________ test_expired_eviction_preference _______________________\ntest_solution.py:44: in test_expired_eviction_preference\n    assert cache.get(\"old_expired\") is None\nE   AssertionError: assert 1 is None\nE    +  where 1 = get('old_expired')\nE    +    where get = <solution.TTLLRUCache object at 0x72ffc5d270d0>.get\n___________________________ test_invalid_parameters ____________________________\ntest_solution.py:49: in test_invalid_parameters\n    with pytest.raises(ValueError):\nE   Failed: DID NOT RAISE ValueError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_lru_eviction - AssertionError: assert 2 is None\nFAILED test_solution.py::test_ttl_expiration_and_cleanup - AssertionError: as...\nFAILED test_solution.py::test_expired_eviction_preference - AssertionError: a...\nFAILED test_solution.py::test_invalid_parameters - Failed: DID NOT RAISE Valu...\n============================== 4 failed in 0.06s ==============================="
+}

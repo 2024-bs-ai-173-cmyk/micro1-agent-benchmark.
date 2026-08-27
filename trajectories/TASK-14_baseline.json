@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-14",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:18.886706+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0512,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "def advanced_memoize(maxsize=128, ttl_seconds=None, typed=False, key_fn=None):\n    def decorator(fn):\n        return fn\n    return decorator",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmpxgeivd9q\nplugins: anyio-4.14.2\ncollecting ... collected 2 items\n\ntest_solution.py::test_unhashable_args_and_cache_info FAILED             [ 50%]\ntest_solution.py::test_invalidate_and_typed FAILED                       [100%]\n\n=================================== FAILURES ===================================\n_____________________ test_unhashable_args_and_cache_info ______________________\ntest_solution.py:13: in test_unhashable_args_and_cache_info\n    assert calls[0] == 1\nE   assert 2 == 1\n__________________________ test_invalidate_and_typed ___________________________\ntest_solution.py:25: in test_invalidate_and_typed\n    info = identity.cache_info()\nE   AttributeError: 'function' object has no attribute 'cache_info'\n=========================== short test summary info ============================\nFAILED test_solution.py::test_unhashable_args_and_cache_info - assert 2 == 1\nFAILED test_solution.py::test_invalidate_and_typed - AttributeError: 'functio...\n============================== 2 failed in 0.05s ==============================="
+}

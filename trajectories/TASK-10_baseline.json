@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-10",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:12.442592+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0501,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "class EventEmitter:\n    def __init__(self):\n        self.handlers = {}\n    def on(self, event, handler, priority=0):\n        self.handlers.setdefault(event, []).append(handler)\n        return handler\n    def emit(self, event, *args, **kwargs):\n        return [h(*args, **kwargs) for h in self.handlers.get(event, [])]\n    async def emit_async(self, event, *args, **kwargs):\n        return self.emit(event, *args, **kwargs)",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmpxyodgmu_\nplugins: anyio-4.14.2\ncollecting ... collected 3 items\n\ntest_solution.py::test_priority_and_wildcard FAILED                      [ 33%]\ntest_solution.py::test_once_semantics FAILED                             [ 66%]\ntest_solution.py::test_async_emission_and_error_handling[asyncio] FAILED [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_priority_and_wildcard __________________________\ntest_solution.py:10: in test_priority_and_wildcard\n    assert log == [\"high_exact\", \"low_wildcard\"]\nE   AssertionError: assert ['high_exact'] == ['high_exact', 'low_wildcard']\nE     \nE     Right contains one more item: 'low_wildcard'\nE     \nE     Full diff:\nE       [\nE           'high_exact',\nE     -     'low_wildcard',\nE       ]\n_____________________________ test_once_semantics ______________________________\ntest_solution.py:15: in test_once_semantics\n    bus.once(\"ping\", lambda: count.__setitem__(0, count[0] + 1))\nE   AttributeError: 'EventEmitter' object has no attribute 'once'\n_______________ test_async_emission_and_error_handling[asyncio] ________________\ntest_solution.py:24: in test_async_emission_and_error_handling\n    bus.set_error_handler(lambda exc, ev: errors.append((str(exc), ev)))\nE   AttributeError: 'EventEmitter' object has no attribute 'set_error_handler'\n=========================== short test summary info ============================\nFAILED test_solution.py::test_priority_and_wildcard - AssertionError: assert ...\nFAILED test_solution.py::test_once_semantics - AttributeError: 'EventEmitter'...\nFAILED test_solution.py::test_async_emission_and_error_handling[asyncio] - At...\n============================== 3 failed in 0.05s ==============================="
+}

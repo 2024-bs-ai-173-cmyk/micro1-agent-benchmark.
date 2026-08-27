@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-07",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:06.514914+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0503,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "class FuzzyTrie:\n    def __init__(self):\n        self.words = {}\n    def insert(self, word: str, frequency: int = 1):\n        self.words[word.lower()] = self.words.get(word.lower(), 0) + frequency\n    def search_prefix(self, prefix: str, limit: int = 10):\n        return sorted([(w, f) for w, f in self.words.items() if w.startswith(prefix.lower())], key=lambda x: -x[1])[:limit]\n    def search_fuzzy(self, query: str, max_edit_distance: int = 2, limit: int = 10):\n        return []\n    def search_wildcard(self, pattern: str, limit: int = 10):\n        return []\n    def delete(self, word: str):\n        return self.words.pop(word.lower(), None) is not None",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmpce7964xj\nplugins: anyio-4.14.2\ncollecting ... collected 2 items\n\ntest_solution.py::test_prefix_and_fuzzy_search FAILED                    [ 50%]\ntest_solution.py::test_wildcard_matching FAILED                          [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_prefix_and_fuzzy_search _________________________\ntest_solution.py:15: in test_prefix_and_fuzzy_search\n    assert len(fuzzy_res) >= 1\nE   assert 0 >= 1\nE    +  where 0 = len([])\n____________________________ test_wildcard_matching ____________________________\ntest_solution.py:29: in test_wildcard_matching\n    assert \"cat\" in words\nE   AssertionError: assert 'cat' in []\n=========================== short test summary info ============================\nFAILED test_solution.py::test_prefix_and_fuzzy_search - assert 0 >= 1\nFAILED test_solution.py::test_wildcard_matching - AssertionError: assert 'cat...\n============================== 2 failed in 0.07s ==============================="
+}

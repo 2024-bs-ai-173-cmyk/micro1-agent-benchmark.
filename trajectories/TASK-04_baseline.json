@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-04",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:02.043009+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0502,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "class RegexEngine:\n    def __init__(self, pattern: str):\n        self.pattern = pattern\n    def full_match(self, text: str) -> bool:\n        return self.pattern == text\n    def match(self, text: str) -> bool:\n        return text.startswith(self.pattern)\n    def search(self, text: str):\n        idx = text.find(self.pattern)\n        return (idx, idx + len(self.pattern)) if idx != -1 else None\n    def find_all(self, text: str):\n        return [self.pattern] if self.pattern in text else []",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmpxe78rv31\nplugins: anyio-4.14.2\ncollecting ... collected 5 items\n\ntest_solution.py::test_character_classes_and_ranges FAILED               [ 20%]\ntest_solution.py::test_negated_classes_and_quantifiers FAILED            [ 40%]\ntest_solution.py::test_wildcards_and_anchors FAILED                      [ 60%]\ntest_solution.py::test_search_and_find_all FAILED                        [ 80%]\ntest_solution.py::test_malformed_pattern FAILED                          [100%]\n\n=================================== FAILURES ===================================\n______________________ test_character_classes_and_ranges _______________________\ntest_solution.py:6: in test_character_classes_and_ranges\n    assert engine.full_match(\"agent007@micro1.ai\") is True\nE   AssertionError: assert False is True\nE    +  where False = full_match('agent007@micro1.ai')\nE    +    where full_match = <solution.RegexEngine object at 0x79a4432d90f0>.full_match\n_____________________ test_negated_classes_and_quantifiers _____________________\ntest_solution.py:11: in test_negated_classes_and_quantifiers\n    assert engine.full_match(\"Hello World\") is True\nE   AssertionError: assert False is True\nE    +  where False = full_match('Hello World')\nE    +    where full_match = <solution.RegexEngine object at 0x79a4432da4d0>.full_match\n__________________________ test_wildcards_and_anchors __________________________\ntest_solution.py:16: in test_wildcards_and_anchors\n    assert engine.full_match(\"abcz\") is True\nE   AssertionError: assert False is True\nE    +  where False = full_match('abcz')\nE    +    where full_match = <solution.RegexEngine object at 0x79a4432dbaf0>.full_match\n___________________________ test_search_and_find_all ___________________________\ntest_solution.py:23: in test_search_and_find_all\n    assert engine.search(text) == (5, 9)\nE   AssertionError: assert None == (5, 9)\nE    +  where None = search('Port 8080 and Port 443')\nE    +    where search = <solution.RegexEngine object at 0x79a4432d8a60>.search\n____________________________ test_malformed_pattern ____________________________\ntest_solution.py:27: in test_malformed_pattern\n    with pytest.raises(ValueError):\nE   Failed: DID NOT RAISE ValueError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_character_classes_and_ranges - AssertionError: ...\nFAILED test_solution.py::test_negated_classes_and_quantifiers - AssertionErro...\nFAILED test_solution.py::test_wildcards_and_anchors - AssertionError: assert ...\nFAILED test_solution.py::test_search_and_find_all - AssertionError: assert No...\nFAILED test_solution.py::test_malformed_pattern - Failed: DID NOT RAISE Value...\n============================== 5 failed in 0.06s ==============================="
+}

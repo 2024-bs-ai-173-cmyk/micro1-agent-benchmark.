@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-12",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:15.374150+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0501,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "class Interval:\n    def __init__(self, start: float, end: float, left_closed: bool = True, right_closed: bool = False):\n        self.start = start\n        self.end = end\n        self.left_closed = left_closed\n        self.right_closed = right_closed\n\nclass IntervalSet:\n    def __init__(self, intervals = None):\n        self.intervals = intervals or []\n    def contains(self, x: float) -> bool:\n        return any(i.start <= x <= i.end for i in self.intervals)\n    def union(self, other):\n        return IntervalSet(self.intervals + other.intervals)",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmp2g437uzz\nplugins: anyio-4.14.2\ncollecting ... collected 2 items\n\ntest_solution.py::test_canonical_merging_abutting FAILED                 [ 50%]\ntest_solution.py::test_intersection_and_difference FAILED                [100%]\n\n=================================== FAILURES ===================================\n_______________________ test_canonical_merging_abutting ________________________\ntest_solution.py:8: in test_canonical_merging_abutting\n    assert len(iset.intervals) == 1\nE   assert 2 == 1\nE    +  where 2 = len([<solution.Interval object at 0x76145b20e0b0>, <solution.Interval object at 0x76145b20dc30>])\nE    +    where [<solution.Interval object at 0x76145b20e0b0>, <solution.Interval object at 0x76145b20dc30>] = <solution.IntervalSet object at 0x76145b20e0e0>.intervals\n_______________________ test_intersection_and_difference _______________________\ntest_solution.py:16: in test_intersection_and_difference\n    diff = s1.difference(s2)\nE   AttributeError: 'IntervalSet' object has no attribute 'difference'\n=========================== short test summary info ============================\nFAILED test_solution.py::test_canonical_merging_abutting - assert 2 == 1\nFAILED test_solution.py::test_intersection_and_difference - AttributeError: '...\n============================== 2 failed in 0.05s ==============================="
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-11",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:13.923113+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0501,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "import urllib.parse\n\ndef parse_query_params(qs: str, parse_types: bool = True):\n    # Naive parse_qs without bracket nesting support\n    return urllib.parse.parse_qs(qs)\n\ndef serialize_query_params(data: dict, sort_keys: bool = True):\n    return urllib.parse.urlencode(data)",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmp88_uvra2\nplugins: anyio-4.14.2\ncollecting ... collected 2 items\n\ntest_solution.py::test_nested_object_parsing FAILED                      [ 50%]\ntest_solution.py::test_array_indexing_and_roundtrip FAILED               [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_nested_object_parsing __________________________\ntest_solution.py:7: in test_nested_object_parsing\n    assert parsed == {\nE   AssertionError: assert {'user[name]'...ve': ['true']} == {'user': {'na...active': True}\nE     \nE     Differing items:\nE     {'active': ['true']} != {'active': True}\nE     Left contains 2 more items:\nE     {'user[name]': ['Alice'], 'user[profile][age]': ['28']}\nE     Right contains 1 more item:\nE     {'user': {'name': 'Alice', 'profile': {'age': 28}}}...\nE     \nE     ...Full output truncated (27 lines hidden), use '-vv' to show\n______________________ test_array_indexing_and_roundtrip _______________________\ntest_solution.py:24: in test_array_indexing_and_roundtrip\n    assert re_parsed == data\nE   assert {'tags': [\"['...'id': ['100']} == {'tags': ['py...'], 'id': 100}\nE     \nE     Differing items:\nE     {'tags': [\"['python', 'machine-learning']\"]} != {'tags': ['python', 'machine-learning']}\nE     {'id': ['100']} != {'id': 100}\nE     \nE     Full diff:\nE       {...\nE     \nE     ...Full output truncated (13 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED test_solution.py::test_nested_object_parsing - AssertionError: assert ...\nFAILED test_solution.py::test_array_indexing_and_roundtrip - assert {'tags': ...\n============================== 2 failed in 0.05s ==============================="
+}

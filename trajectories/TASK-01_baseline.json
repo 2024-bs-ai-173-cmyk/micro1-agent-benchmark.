@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-01",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:44:57.675248+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0501,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "import ast\n\ndef prune_dead_code(source_code: str) -> str:\n    # Naive attempt: returns unparsed code without branch elimination or terminal statement pruning\n    tree = ast.parse(source_code)\n    return ast.unparse(tree)",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmp39v5xazs\nplugins: anyio-4.14.2\ncollecting ... collected 4 items\n\ntest_solution.py::test_constant_if_true FAILED                           [ 25%]\ntest_solution.py::test_constant_if_false FAILED                          [ 50%]\ntest_solution.py::test_unreachable_after_return FAILED                   [ 75%]\ntest_solution.py::test_nested_dead_branches FAILED                       [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_constant_if_true _____________________________\ntest_solution.py:15: in test_constant_if_true\n    assert 'x = 2' not in cleaned\nE   AssertionError: assert 'x = 2' not in 'def foo():\\...    return x'\nE     \nE     'x = 2' is contained here:\nE       def foo():\nE           if True:\nE               x = 1\nE               return x\nE           else:...\nE     \nE     ...Full output truncated (3 lines hidden), use '-vv' to show\n____________________________ test_constant_if_false ____________________________\ntest_solution.py:29: in test_constant_if_false\n    assert 'dead = 1' not in cleaned\nE   AssertionError: assert 'dead = 1' not in 'def foo():\\...return alive'\nE     \nE     'dead = 1' is contained here:\nE       def foo():\nE           if False:\nE               dead = 1\nE           else:\nE               alive = 2\nE           return alive\n________________________ test_unreachable_after_return _________________________\ntest_solution.py:43: in test_unreachable_after_return\n    assert 'unreachable' not in cleaned\nE   AssertionError: assert 'unreachable' not in 'def calcula...  return res'\nE     \nE     'unreachable' is contained here:\nE       def calculate(a, b):\nE           return a + b\nE           print('unreachable')\nE           res = a * b\nE           return res\n__________________________ test_nested_dead_branches ___________________________\ntest_solution.py:61: in test_nested_dead_branches\n    assert 'y = 20' not in cleaned\nE   AssertionError: assert 'y = 20' not in 'def complex...    return x'\nE     \nE     'y = 20' is contained here:\nE       def complex_func():\nE           x = 10\nE           if 1:\nE               if 0:\nE                   y = 20...\nE     \nE     ...Full output truncated (6 lines hidden), use '-vv' to show\n=========================== short test summary info ============================\nFAILED test_solution.py::test_constant_if_true - AssertionError: assert 'x = ...\nFAILED test_solution.py::test_constant_if_false - AssertionError: assert 'dea...\nFAILED test_solution.py::test_unreachable_after_return - AssertionError: asse...\nFAILED test_solution.py::test_nested_dead_branches - AssertionError: assert '...\n============================== 4 failed in 0.05s ==============================="
+}

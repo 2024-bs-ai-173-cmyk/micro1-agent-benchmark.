@@ -1,0 +1,16 @@
+Task ID,Problem Title,Difficulty,Domain,Baseline Verdict,Advanced Verdict,Repair Iterations,Baseline Latency (s),Advanced Latency (s)
+TASK-01,AST Dead Code Eliminator & Constant Branch Pruner,Hard,Compilers / AST,FAIL,PASS,2,0.0501,0.9258
+TASK-02,Thread-Safe LRU Cache with Microsecond TTL Expiration,Hard,Concurrency / Caching,FAIL,PASS,2,0.0501,0.9583
+TASK-03,Topological Sort with Explicit Cycle Path & Lexicographical Tie-Breaking,Hard,Graph Algorithms,FAIL,PASS,2,0.0502,0.8851
+TASK-04,Pure Python Regex State Machine & NFA Pattern Matcher,Very Hard,Automata / Regex,FAIL,PASS,2,0.0502,0.9468
+TASK-05,High-Precision Financial Ledger & Penny-Exact Fee Allocator,Hard,FinTech / Precision Math,FAIL,PASS,2,0.0501,0.9012
+TASK-06,Granular Sliding Window Rate Limiter with Burst Allowance,Hard,Distributed Systems,FAIL,PASS,2,0.0502,0.9361
+TASK-07,Levenshtein-Trie Hybrid Autocomplete & Wildcard Search,Very Hard,Search / Data Structures,FAIL,PASS,2,0.0503,1.1417
+TASK-08,JSON Schema Draft Validator with Detailed Pointer Error Paths,Hard,Systems / Data Validation,FAIL,PASS,2,0.0501,1.2023
+TASK-09,Binary Tree Serialization Codec Supporting Cyclic Tamper Detection & Special Chars,Hard,Algorithms / Serialization,FAIL,PASS,2,0.0501,1.4018
+TASK-10,Robust Async/Sync Event Emitter with Wildcards and Priority Execution,Very Hard,Async / Events,FAIL,PASS,2,0.0501,0.9538
+TASK-11,Deeply Nested URL Query Parameter Parser & Serializer,Hard,Systems / Web Protocol,FAIL,PASS,2,0.0501,0.9052
+TASK-12,Disjoint Interval Set Algebra with Open/Closed Boundary Invariants,Very Hard,Mathematics / Set Theory,FAIL,PASS,2,0.0501,1.108
+TASK-13,Non-Square Matrix Spiral Traversal & Multi-Axis Tensor Rotator,Hard,Linear Algebra / Matrices,FAIL,PASS,2,0.0502,1.137
+TASK-14,Advanced Function & Coroutine Memoizer with WeakRef Class Method Binding,Hard,Metaprogramming / Memory Management,FAIL,PASS,2,0.0512,1.1265
+TASK-15,Unified Diff Generator and 3-Way Merge Conflict Resolver,Very Hard,DevOps / Version Control,FAIL,PASS,2,0.0502,0.8902

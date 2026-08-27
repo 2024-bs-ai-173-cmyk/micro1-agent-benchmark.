@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-15",
+  "agent": "baseline",
+  "model": "gemini-2.5-flash",
+  "timestamp": "2026-08-27T10:45:20.513455+00:00",
+  "final_verdict": "FAIL",
+  "iterations": 1,
+  "latency_seconds": 0.0502,
+  "ast_status": {
+    "valid": true,
+    "error": null
+  },
+  "pytest_status": {
+    "passed": false,
+    "exit_code": 1
+  },
+  "raw_code": "def generate_unified_diff(text_a: str, text_b: str, fromfile: str = \"a\", tofile: str = \"b\") -> str:\n    return \"\"\n\ndef three_way_merge(base: str, ours: str, theirs: str):\n    # Naive: always picks ours\n    return ours, False",
+  "pytest_trace": "============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nrootdir: /tmp/tmpbz68r2f9\nplugins: anyio-4.14.2\ncollecting ... collected 3 items\n\ntest_solution.py::test_unified_diff_generation FAILED                    [ 33%]\ntest_solution.py::test_three_way_clean_merge PASSED                      [ 66%]\ntest_solution.py::test_three_way_conflict FAILED                         [100%]\n\n=================================== FAILURES ===================================\n_________________________ test_unified_diff_generation _________________________\ntest_solution.py:8: in test_unified_diff_generation\n    assert \"--- a\" in diff\nE   AssertionError: assert '--- a' in ''\n___________________________ test_three_way_conflict ____________________________\ntest_solution.py:25: in test_three_way_conflict\n    assert conflict is True\nE   assert False is True\n=========================== short test summary info ============================\nFAILED test_solution.py::test_unified_diff_generation - AssertionError: asser...\nFAILED test_solution.py::test_three_way_conflict - assert False is True\n========================= 2 failed, 1 passed in 0.04s =========================="
+}
